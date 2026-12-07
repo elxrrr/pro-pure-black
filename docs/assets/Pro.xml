@@ -4229,7 +4229,7 @@
 			<background color="browserback" bordercolortop="bordercolor" bordercolor="bordercolor" bordersize="1"/>
 			<colors>
 				<lists text="textbrowser" background="browserback" stripes="browserstripe" over="browserover" overstripes="browseroverstripe" focus="browseroverfocus" selected="browser_selected" text="textbrowser" overtext="textbrowser" selectedtext="texton" focustext="texton" automix="browser_automix" livefeedback="#2a8d75" download="browser_download" scan="browser_scan" button="browser_button" buttonactive="browser_buttonactive"/>
-				<separators line="browser_seperatorline" text="texton" background="browser_seperatortab"/>
+				<separators line="browser_seperatorline" text="texton" background="browser_seperatortab" visibility="var_equal '@$pureblack_hide_split_buttons' 0"/>
 				<toolbars background="background" text="textoff" iconbackground="browserback" border="bordercolor" backgroundselected="browser_toolbarbutton" backgroundmouseover="browser_toolbarbuttonover" icon="textoff3"/>
 				<grids background="browsergrid_bg" text="textbrowser" selectedtext="texton" focustext="texton" over="browsergrid_over" selected="browsergrid_selected" focus="browsergrid_focus" label="textdark"/>
 				<columns background="background" text="textoff3"/>
@@ -4435,6 +4435,10 @@
 						<separator/>
 						<item text="Show on Waveform" localize="true" action="skin_panel 'barcounter'" check="skin_panel 'barcounter'"/>
 					</submenu>
+					<submenu text="Browser" localize="false">
+						<item text="Show Info Panel" localize="false" action="toggle '@$pureblack_hide_info' & load_skin" check="var_equal '@$pureblack_hide_info' 0"/>
+						<item text="Show Collapse Buttons" localize="false" action="toggle '@$pureblack_hide_split_buttons'" check="var_equal '@$pureblack_hide_split_buttons' 0"/>
+					</submenu>
 					<separator/>
 					<item text="2-Decks" localize="true" action="set '@$4decks' 0 & load_skin" visibility="var_not_equal '@$4decks' 0"/>
 					<item text="4-Decks" localize="true" action="set '@$4decks' 1 & load_skin" visibility="var_equal '@$4decks' 0"/>
@@ -4619,6 +4623,10 @@
 						<item text="Phrase Circle" localize="true" action="set '@$phrasecircle' 1" check="var_equal '@$phrasecircle' 1"/>
 						<separator/>
 						<item text="Show on Waveform" localize="true" action="skin_panel 'barcounter'" check="skin_panel 'barcounter'"/>
+					</submenu>
+					<submenu text="Browser" localize="false">
+						<item text="Show Info Panel" localize="false" action="toggle '@$pureblack_hide_info' & load_skin" check="var_equal '@$pureblack_hide_info' 0"/>
+						<item text="Show Collapse Buttons" localize="false" action="toggle '@$pureblack_hide_split_buttons'" check="var_equal '@$pureblack_hide_split_buttons' 0"/>
 					</submenu>
 					<separator/>
 					<item text="2-Decks" localize="true" action="set '@$4decks' 0 & load_skin" visibility="var_not_equal '@$4decks' 0"/>
@@ -9731,7 +9739,12 @@
 </visual>
 
 <group condition="var_equal '@$4decks' 0">
-	<browser class="browser">
+	<browser class="browser" condition="var_equal '@$pureblack_hide_info' 0">
+		<pos x="10" y="1080-512-10"/>
+		<size width="1920-20" height="512"/>
+		<zoomed x="10" y="43+120+5" width="1920-20" height="1080-43-120-5-10"/>
+	</browser>
+	<browser class="browser" infos="no" condition="var_not_equal '@$pureblack_hide_info' 0">
 		<pos x="10" y="1080-512-10"/>
 		<size width="1920-20" height="512"/>
 		<zoomed x="10" y="43+120+5" width="1920-20" height="1080-43-120-5-10"/>
@@ -9743,7 +9756,12 @@
 		<line name="skin_divider" color="darker"  x="+0" y="1080-512-10-1" width="799" height="1" visibility="var_equal '@$4mixer' 0"/>
 		<line name="skin_divider" color="darker"  x="+799+322" y="1080-512-10-1" width="799" height="1" visibility="var_equal '@$4mixer' 0"/>
 	</group>
-	<browser class="browser">
+	<browser class="browser" condition="var_equal '@$pureblack_hide_info' 0">
+		<pos x="10" y="1080-512-10+120"/>
+		<size width="1920-20" height="512-120"/>
+		<zoomed x="10" y="43+120+5" width="1920-20" height="1080-43-120-5-10"/>
+	</browser>
+	<browser class="browser" infos="no" condition="var_not_equal '@$pureblack_hide_info' 0">
 		<pos x="10" y="1080-512-10+120"/>
 		<size width="1920-20" height="512-120"/>
 		<zoomed x="10" y="43+120+5" width="1920-20" height="1080-43-120-5-10"/>
