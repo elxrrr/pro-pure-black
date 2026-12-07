@@ -17,7 +17,6 @@ const secondColours = ['#CA8CD3', '#82D8D1', '#EDB274', '#C7CFEF'];
 const secondName = 'Second preset';
 const paletteNames = ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Pink'];
 const aestheticNames = ['Daydream', 'Ghost in the Shell', 'Outrun', 'Cozycore', 'Cottagecore', 'Afterglow', 'Moon Garden'];
-const statusKeys = ['master', 'cpu', 'battery', 'clock'];
 const defaultToolbarOrder = ['account', 'shoutout', 'scheduler', 'sandbox', 'layout', 'settings'];
 const errors = [];
 let server;
@@ -249,25 +248,11 @@ async function assertPhraseBeats(page) {
   });
 }
 
-async function assertStatusSelection(page, enabled) {
-  for (const key of statusKeys) {
-    assert.equal(await page.locator(`#toolbar-${key}`).isChecked(), enabled.includes(key));
-    assert.equal(await page.locator(`#toolbar-preview .toolbar-sim-${key}`).count(), Number(enabled.includes(key)),
-      `Status switch ${key} must control its preview`);
-  }
-  assert.equal(await page.locator('#toolbar-preview .toolbar-sim-status').count(), Number(enabled.length > 0));
-}
-
-async function assertStatusControls(page) {
-  const reduced = join(artifacts, 'status-master-clock.zip');
-  await download(page, reduced); verifyStatusZip(reduced, ['master', 'clock']);
-  for (const key of ['master', 'clock']) await page.locator(`#toolbar-${key}`).uncheck();
-  await assertStatusSelection(page, []);
-  const empty = join(artifacts, 'status-hidden.zip');
-  await download(page, empty); verifyStatusZip(empty, []);
-  for (const [index, key] of statusKeys.entries()) {
-    await page.locator(`#toolbar-${key}`).check();
-    await assertStatusSelection(page, statusKeys.slice(0, index + 1));
+async function assertFullStatusPreview(page) {
+  assert.equal(await page.locator('#toolbar-status').count(), 0);
+  assert.equal(await page.locator('#toolbar-preview .toolbar-sim-status').count(), 1);
+  for (const key of ['master', 'cpu', 'battery', 'clock']) {
+    assert.equal(await page.locator(`#toolbar-preview .toolbar-sim-${key}`).count(), 1);
   }
 }
 
@@ -589,7 +574,7 @@ async function checkIphone17(base, engine) {
   await assertToolbarPreview(page, { notch: true, colors: defaults, order: ['layout', 'settings'] });
   await assertSharedPreview(page);
   await assertConfigurationLayout(page, false);
-  await assertStatusSelection(page, ['master', 'clock']);
+  await assertFullStatusPreview(page);
   await assertPhraseBeats(page);
   await page.locator('#select-default').tap();
   assert.equal(await page.locator('html').getAttribute('data-touch-observed'), 'true');
@@ -684,7 +669,7 @@ async function checkIphone17(base, engine) {
 async function toolbarConfiguration(page) {
   return page.evaluate(() => ({
     order: [...document.querySelectorAll('#toolbar-order > [data-toolbar-key]')].map(item => item.dataset.toolbarKey),
-    toggles: [...document.querySelectorAll('#toolbar-order input, #toolbar-status input')].map(input => [input.id, input.checked]),
+    toggles: [...document.querySelectorAll('#toolbar-order input')].map(input => [input.id, input.checked]),
     presets: [...document.querySelectorAll('#presets input')].map(input => [input.getAttribute('aria-label'), input.checked]),
     customInputs: [...document.querySelectorAll('#custom-presets input')].map(input => [input.type, input.value, input.checked]),
     preview: document.querySelector('#preset-preview').getAttribute('aria-label'),
@@ -760,32 +745,7 @@ async function download(page, filename) {
   assert.equal(await page.locator('#status').isVisible(), false, 'Successful downloads must not add a status message');
 }
 
-function verifyStatusZip(filename, enabled, logoPositions = null) {
-  const result = spawnSync('python3', ['-c', String.raw`
-import json, re, sys, zipfile
-with zipfile.ZipFile(sys.argv[1]) as archive:
-    xml = archive.read('Pro.xml').decode()
-enabled = json.loads(sys.argv[2])
-for platform in ['mac', 'pc']:
-    start = xml.index('<group name="pureblack_toolbar_' + platform + '"')
-    depth = 0
-    for token in re.finditer(r'<group\b[^>]*>|</group>', xml[start:]):
-        if token.group() == '</group>': depth -= 1
-        elif not token.group().endswith('/>'): depth += 1
-        if depth == 0:
-            toolbar = xml[start:start + token.end()]
-            break
-    for key, source in [('master', "get_vu_meter_left 'master'"), ('cpu', 'get_cpu'), ('battery', 'get_battery'), ('clock', 'get_clock')]:
-        assert (source in toolbar) == (key in enabled), (platform, key)
-positions = json.loads(sys.argv[3])
-if positions is not None:
-    visuals = re.findall(r'<visual name="pureblack_custom_logo[^"]*"[^>]*>(.*?)</visual>', xml, re.S)
-    assert sorted({int(re.search(r'<pos x="(\d+)"', visual).group(1)) for visual in visuals}) == sorted(positions)
-`, filename, JSON.stringify(enabled), JSON.stringify(logoPositions)], { encoding: 'utf8', cwd: root });
-  assert.equal(result.status, 0, result.stderr || result.error?.message || result.stdout);
-}
-
-function verifyPaletteSelectionZip(filename, expectedNames) {
+async function verifyPaletteSelectionZip(filename, expectedNames) {
   const result = spawnSync('python3', ['-c', String.raw`
 import json, pathlib, re, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
@@ -844,6 +804,11 @@ menus = re.findall(r'<submenu text="Deck Colours"[^>]*>(.*?)</submenu>', xml, re
 assert len(menus) == 4
 for menu in menus:
     assert re.findall(r'<item text="([^"]+)"', menu) == ['Default', 'Pastel Red', 'Studio &lt;&amp;&gt; Mix', 'Second preset']
+status_menus = re.findall(r'<submenu text="Status Bar"[^>]*>(.*?)</submenu>', xml, re.S)
+assert len(status_menus) == 4
+for sm in status_menus:
+    for key in ('master', 'cpu', 'battery', 'clock'):
+        assert f"@$pureblack_hide_{key}" in sm
 assert 'pureblack-theme-pastel-red' in xml
 assert 'pureblack-theme-custom-1' in xml
 assert 'pureblack-theme-custom-2' in xml
@@ -898,6 +863,7 @@ for platform, left, right, status_x in [('mac', 1160, 1910, 195), ('pc', 1102, 1
         assert compact.startswith('<group name="pureblack_toolbar_compact" visibility="has_notch ? skin_width && param_smaller 1501 : false">')
         assert '<group name="login" x="182" y="8">' in moved
         assert '<group name="topbar_status" x="327" y="8">' in toolbar
+        assert all(f"@$pureblack_hide_{key}" in toolbar for key in ('master', 'cpu', 'battery', 'clock'))
         assert all('topbar_status' not in branch for branch in [full, moved, compact])
         assert '<button action="connect">' in full
         assert '<button action="connect">' not in compact
@@ -1040,9 +1006,9 @@ try {
   assert.deepEqual(await desktop.locator('#toolbar-order > [data-toolbar-key]').evaluateAll(items => items.map(item => item.dataset.toolbarKey)), defaultToolbarOrder);
   assert.equal(await desktop.locator('#toolbar-preview .toolbar-sim-left > .toolbar-sim-window + .toolbar-sim-status').count(), 1,
     'Status must sit beside the VDJ logo on the left');
-  await assertStatusSelection(desktop, ['master', 'clock']);
+  await assertFullStatusPreview(desktop);
   assert.equal(await desktop.locator('#toolbar-preview .toolbar-sim-right [data-toolbar-control]').count(), 2);
-  assert.equal(await desktop.locator('#toolbar-count').innerText(), '4 included');
+  assert.equal(await desktop.locator('#toolbar-count').innerText(), '2 included');
   for (const [id, name] of [['toolbar-notch-preview', 'Notch'], ['logo-tint', 'Tint']]) {
     const button = desktop.getByRole('button', { name, exact: true });
     assert.equal(await button.getAttribute('id'), id);
@@ -1068,7 +1034,7 @@ try {
   await assertCustomBorders(desktop);
   await assertToolbarScrolling(desktop);
   await assertLogoControlLayout(desktop);
-  await assertAnimatedPreview(desktop, '#toolbar-preview', [['.toolbar-phrase-progress', 'strokeDashoffset'], ['.toolbar-master-cell', 'opacity']]);
+  await assertAnimatedPreview(desktop, '#toolbar-preview', [['.toolbar-phrase-progress', 'strokeDashoffset'], ['.toolbar-master-cell', 'opacity'], '.toolbar-cpu-fill']);
   await assertPhraseBeats(desktop);
   assert.ok(await desktop.evaluate(() => Boolean(document.querySelector('.custom-panel').compareDocumentPosition(document.querySelector('.toolbar-panel')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Custom preset editor must precede toolbar controls');
   await desktop.locator('#preset-preview').scrollIntoViewIfNeeded();
@@ -1089,8 +1055,6 @@ try {
   await desktop.emulateMedia({ reducedMotion: 'no-preference' });
   await noHorizontalOverflow(desktop);
   await desktop.screenshot({ path: join(artifacts, 'desktop-default.png'), fullPage: true, animations: 'disabled' });
-  await assertStatusControls(desktop);
-  await assertAnimatedPreview(desktop, '#toolbar-preview', ['.toolbar-cpu-fill']);
   await setPressed(desktop, '#toolbar-notch-preview', false);
   await assertToolbarPreview(desktop, { notch: false, colors: defaults, order: ['layout', 'settings'] });
   await assertPhraseBeats(desktop);
@@ -1237,8 +1201,8 @@ try {
     await desktop.locator(`#toolbar-${key}`).check();
     assert.equal(await desktop.locator(`#toolbar-preview [data-toolbar-control="${key}"]`).count(), 1);
   }
-  assert.equal(await desktop.locator('#download-summary').innerText(), '4 palettes · 10 controls');
-  assert.equal(await desktop.locator('#toolbar-count').innerText(), '10 included');
+  assert.equal(await desktop.locator('#download-summary').innerText(), '4 palettes · 6 controls');
+  assert.equal(await desktop.locator('#toolbar-count').innerText(), '6 included');
   const beforeDisplayChanges = await toolbarConfiguration(desktop);
   await assertToolbarPreview(desktop, { notch: false, colors: colours, order: defaultToolbarOrder.filter(key => key !== 'account'), accountLeft: true });
   const controlWidth = await desktop.locator('#toolbar-preview [data-toolbar-control="settings"]').evaluate(item => item.getBoundingClientRect().width);
@@ -1336,11 +1300,8 @@ try {
     const prepared = await prepareLogo(new File([new Uint8Array(bytes)], 'white-logo.png', { type: 'image/png' }));
     return [...prepared.tilePixels].filter((_, index) => index % 4 === 3);
   }, [...logos.transparent]);
-  for (const key of ['cpu', 'battery']) await desktop.locator(`#toolbar-${key}`).uncheck();
-  await assertStatusSelection(desktop, ['master', 'clock']);
-  assert.equal(await logoImage.getAttribute('x'), '586', 'The custom logo closes the gap left by hidden status items');
   await setPressed(desktop, '#toolbar-notch-preview', true);
-  assert.equal(await logoImage.getAttribute('x'), '454');
+  assert.equal(await logoImage.getAttribute('x'), '554');
   const logoGaps = await desktop.locator('#toolbar-preview').evaluate(preview => {
     const native = preview.querySelector('.toolbar-sim-logo');
     const status = preview.querySelector('.toolbar-sim-status');
@@ -1348,12 +1309,8 @@ try {
     return [Number(status.dataset.nativeX) - Number(native.getAttribute('x')) - Number(native.getAttribute('textLength')),
       Number(custom.getAttribute('x')) - Number(status.dataset.nativeX) - Number(status.dataset.nativeWidth)];
   });
-  assert.deepEqual(logoGaps, [23, 23], 'Master/Clock has matching space between the native and custom logos');
+  assert.deepEqual(logoGaps, [23, 23], 'Status bar has matching space between the native and custom logos');
   await setPressed(desktop, '#toolbar-notch-preview', false);
-  const compactLogoArchive = join(artifacts, 'pro-pure-black-compact-status-logo.zip');
-  await download(desktop, compactLogoArchive);
-  verifyStatusZip(compactLogoArchive, ['master', 'clock'], [454, 359, 586]);
-  for (const key of ['cpu', 'battery']) await desktop.locator(`#toolbar-${key}`).check();
   assert.equal(await logoImage.getAttribute('x'), '686');
 
   const artwork = await desktop.evaluate(async url => {

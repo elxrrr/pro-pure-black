@@ -1,6 +1,6 @@
-import { DEFAULT_TOOLBAR_ORDER } from './toolbar.js?v=97554d99c62c';
-import { toolbarFit } from './display.js?v=2b59bdb30c3d';
-import { statusLayout } from './status.js?v=833b8390b0e2';
+import { DEFAULT_TOOLBAR_ORDER } from './toolbar.js?v=dd8e5494baf3';
+import { toolbarFit } from './display.js?v=7ac743c06ab4';
+import { statusLayout } from './status.js?v=8b9ee53f679c';
 import { DEFAULT_LOGO_COLOUR } from './logo-colour.js?v=d8c56f529a68';
 
 const LETTERS = ['A', 'B', 'C', 'D'];

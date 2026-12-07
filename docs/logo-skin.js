@@ -1,6 +1,6 @@
 import { inspectPng, pngCrc32, LOGO_LIMITS } from './logo-image.js?v=4100aa6dc22c';
-import { ACCOUNT_LEFT_VISIBILITY, ACCOUNT_NORMAL_VISIBILITY } from './toolbar.js?v=97554d99c62c';
-import { statusLogoOffset } from './status.js?v=833b8390b0e2';
+import { ACCOUNT_LEFT_VISIBILITY, ACCOUNT_NORMAL_VISIBILITY } from './toolbar.js?v=dd8e5494baf3';
+import { statusLogoOffset } from './status.js?v=8b9ee53f679c';
 import { normaliseThemes } from './generator.js?v=a60422764163';
 import { logoColour, tintLogoPixels } from './logo-colour.js?v=d8c56f529a68';
 

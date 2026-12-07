@@ -4439,6 +4439,12 @@
 						<item text="Show Info Panel" localize="false" action="toggle '@$pureblack_hide_info' & load_skin" check="var_equal '@$pureblack_hide_info' 0"/>
 						<item text="Show Collapse Buttons" localize="false" action="toggle '@$pureblack_hide_split_buttons'" check="var_equal '@$pureblack_hide_split_buttons' 0"/>
 					</submenu>
+					<submenu text="Status Bar" localize="false">
+						<item text="Show Master" localize="false" action="toggle '@$pureblack_hide_master' & load_skin" check="var_equal '@$pureblack_hide_master' 0"/>
+						<item text="Show CPU" localize="false" action="toggle '@$pureblack_hide_cpu' & load_skin" check="var_equal '@$pureblack_hide_cpu' 0"/>
+						<item text="Show Battery" localize="false" action="toggle '@$pureblack_hide_battery' & load_skin" check="var_equal '@$pureblack_hide_battery' 0"/>
+						<item text="Show Clock" localize="false" action="toggle '@$pureblack_hide_clock' & load_skin" check="var_equal '@$pureblack_hide_clock' 0"/>
+					</submenu>
 					<separator/>
 					<item text="2-Decks" localize="true" action="set '@$4decks' 0 & load_skin" visibility="var_not_equal '@$4decks' 0"/>
 					<item text="4-Decks" localize="true" action="set '@$4decks' 1 & load_skin" visibility="var_equal '@$4decks' 0"/>
@@ -4450,14 +4456,146 @@
 			</group>
 		</group>
 <group name="topbar_status" x="195" y="8">
-			<visual visibility="is_battery">
-				<size width="360-27" height="27"/>
-				<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
-			</visual>
-			<visual visibility="not is_battery">
-				<size width="360-60-15" height="27"/>
-				<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
-			</visual>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="360-27" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="360-60-15" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+260" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="176" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+100" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="286" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="236" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="76" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="286" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="236" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="76" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="260" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="100" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="160" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="0" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="160" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0">
 			<group name="mastervu" x="+10" y="+0">
 				<textzone>
 					<pos x="+0" y="+8"/>
@@ -4483,8 +4621,9 @@
 					<on x="207" y="149"/>
 				</visual>
 			</group>
-			<line name="divider" color="dark"  x="+160" y="+4" width="1" height="27-8"/>
-				<panel name="cpu" x="+160+10" y="+0" width="50" height="27" childtooltip="true">
+			</group>
+			<group condition="var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_master' 0">
+			<panel name="cpu" x="+170" y="+0" width="50" height="27" childtooltip="true">
 					<textzone>
 						<pos x="+0" y="+7"/>
 						<size width="30" height="13"/>
@@ -4497,8 +4636,24 @@
 						<on shape="square" color="green"/>
 					</visual>
 				</panel>
-			<line name="divider" color="dark"  x="+160+50" y="+4" width="1" height="27-8"/>
-				<panel name="battery" x="+160+10+50" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+			</group>
+			<group condition="var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_master' 0">
+			<panel name="cpu" x="+10" y="+0" width="50" height="27" childtooltip="true">
+					<textzone>
+						<pos x="+0" y="+7"/>
+						<size width="30" height="13"/>
+						<text fontsize="11" color="textdarker" align="left" text="CPU" localize="true"/>
+					</textzone>
+					<visual source="get_cpu" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+220" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
 					<visual source="get_battery & param_smaller 20% ? blink : off">
 						<pos x="+2" y="+9"/>
 						<size width="19" height="9"/>
@@ -4512,8 +4667,57 @@
 						<on shape="square" color="green"/>
 					</visual>
 				</panel>
-			<line name="divider" color="dark"  x="+160+50+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
-			<group name="clock" x="+160+50+50" y="+0" visibility="is_battery">
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+170" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+60" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+10" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+260" y="+0" visibility="is_battery">
 				<textzone>
 					<pos x="+0" y="+0"/>
 					<size width="76" height="27"/>
@@ -4521,7 +4725,7 @@
 					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
 				</textzone>
 			</group>
-			<group name="clock" x="+160+50" y="+0" visibility="not is_battery">
+			<group name="clock" x="+210" y="+0" visibility="not is_battery">
 				<textzone>
 					<pos x="+0" y="+0"/>
 					<size width="76" height="27"/>
@@ -4529,7 +4733,101 @@
 					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
 				</textzone>
 			</group>
-
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+210" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+210" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+160" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+160" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+100" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+50" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+50" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+50" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+0" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+0" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
 		</group>
 <button action="settings">
 			<pos x="1875" y="8"/>
@@ -4628,6 +4926,12 @@
 						<item text="Show Info Panel" localize="false" action="toggle '@$pureblack_hide_info' & load_skin" check="var_equal '@$pureblack_hide_info' 0"/>
 						<item text="Show Collapse Buttons" localize="false" action="toggle '@$pureblack_hide_split_buttons'" check="var_equal '@$pureblack_hide_split_buttons' 0"/>
 					</submenu>
+					<submenu text="Status Bar" localize="false">
+						<item text="Show Master" localize="false" action="toggle '@$pureblack_hide_master' & load_skin" check="var_equal '@$pureblack_hide_master' 0"/>
+						<item text="Show CPU" localize="false" action="toggle '@$pureblack_hide_cpu' & load_skin" check="var_equal '@$pureblack_hide_cpu' 0"/>
+						<item text="Show Battery" localize="false" action="toggle '@$pureblack_hide_battery' & load_skin" check="var_equal '@$pureblack_hide_battery' 0"/>
+						<item text="Show Clock" localize="false" action="toggle '@$pureblack_hide_clock' & load_skin" check="var_equal '@$pureblack_hide_clock' 0"/>
+					</submenu>
 					<separator/>
 					<item text="2-Decks" localize="true" action="set '@$4decks' 0 & load_skin" visibility="var_not_equal '@$4decks' 0"/>
 					<item text="4-Decks" localize="true" action="set '@$4decks' 1 & load_skin" visibility="var_equal '@$4decks' 0"/>
@@ -4640,14 +4944,146 @@
 		</group>
 
 <group name="topbar_status" x="100" y="8">
-			<visual visibility="is_battery">
-				<size width="360-27" height="27"/>
-				<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
-			</visual>
-			<visual visibility="not is_battery">
-				<size width="360-60-15" height="27"/>
-				<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
-			</visual>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="360-27" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="360-60-15" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+260" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="176" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+100" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="286" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="236" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="76" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="286" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="126" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="236" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="76" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="260" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+				<line name="divider" color="dark" x="+210" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="100" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="160" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8" visibility="is_battery"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual visibility="is_battery">
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<visual visibility="not is_battery">
+					<size width="0" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="210" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+				<line name="divider" color="dark" x="+160" y="+4" width="1" height="27-8"/>
+			</group>
+			<group condition="var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="50" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_clock' 0">
+				<visual>
+					<size width="160" height="27"/>
+					<off shape="square" color="topmenu" radius="4" border_size="1" border="bordercolor2"/>
+				</visual>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_master' 0">
 			<group name="mastervu" x="+10" y="+0">
 				<textzone>
 					<pos x="+0" y="+8"/>
@@ -4673,8 +5109,9 @@
 					<on x="207" y="149"/>
 				</visual>
 			</group>
-			<line name="divider" color="dark"  x="+160" y="+4" width="1" height="27-8"/>
-				<panel name="cpu" x="+160+10" y="+0" width="50" height="27" childtooltip="true">
+			</group>
+			<group condition="var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_master' 0">
+			<panel name="cpu" x="+170" y="+0" width="50" height="27" childtooltip="true">
 					<textzone>
 						<pos x="+0" y="+7"/>
 						<size width="30" height="13"/>
@@ -4687,8 +5124,24 @@
 						<on shape="square" color="green"/>
 					</visual>
 				</panel>
-			<line name="divider" color="dark"  x="+160+50" y="+4" width="1" height="27-8"/>
-				<panel name="battery" x="+160+10+50" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+			</group>
+			<group condition="var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_master' 0">
+			<panel name="cpu" x="+10" y="+0" width="50" height="27" childtooltip="true">
+					<textzone>
+						<pos x="+0" y="+7"/>
+						<size width="30" height="13"/>
+						<text fontsize="11" color="textdarker" align="left" text="CPU" localize="true"/>
+					</textzone>
+					<visual source="get_cpu" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+220" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
 					<visual source="get_battery & param_smaller 20% ? blink : off">
 						<pos x="+2" y="+9"/>
 						<size width="19" height="9"/>
@@ -4702,8 +5155,57 @@
 						<on shape="square" color="green"/>
 					</visual>
 				</panel>
-			<line name="divider" color="dark"  x="+160+50+50" y="+4" width="1" height="27-8" visibility="is_battery"/>
-			<group name="clock" x="+160+50+50" y="+0" visibility="is_battery">
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+170" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+60" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_battery' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0">
+			<panel name="battery" x="+10" y="+0" width="50" height="27" visibility="is_battery" childtooltip="true"> 
+					<visual source="get_battery & param_smaller 20% ? blink : off">
+						<pos x="+2" y="+9"/>
+						<size width="19" height="9"/>
+						<off x="227" y="152"/>
+						<on x="227+25" y="152"/>
+					</visual>
+					<visual source="get_battery" type="linear" orientation="vertical">
+						<pos x="+30" y="+6"/>
+						<size width="4" height="27-12"/>
+						<off shape="square" color="display"/>
+						<on shape="square" color="green"/>
+					</visual>
+				</panel>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+260" y="+0" visibility="is_battery">
 				<textzone>
 					<pos x="+0" y="+0"/>
 					<size width="76" height="27"/>
@@ -4711,7 +5213,7 @@
 					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
 				</textzone>
 			</group>
-			<group name="clock" x="+160+50" y="+0" visibility="not is_battery">
+			<group name="clock" x="+210" y="+0" visibility="not is_battery">
 				<textzone>
 					<pos x="+0" y="+0"/>
 					<size width="76" height="27"/>
@@ -4719,7 +5221,101 @@
 					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
 				</textzone>
 			</group>
-
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+210" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+210" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+160" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+160" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+100" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+50" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+50" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+50" y="+0" visibility="is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			<group name="clock" x="+0" y="+0" visibility="not is_battery">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
+			<group condition="var_equal '@$pureblack_hide_clock' 0 && var_not_equal '@$pureblack_hide_master' 0 && var_not_equal '@$pureblack_hide_cpu' 0 && var_not_equal '@$pureblack_hide_battery' 0">
+			<group name="clock" x="+0" y="+0">
+				<textzone>
+					<pos x="+0" y="+0"/>
+					<size width="76" height="27"/>
+					<text fontsize="13" color="textoff2" align="center" weight="" action="get_clock"/>
+					<text2 fontsize="13" color="textoff2" align="center" weight="bold" format="%counter" important="true"/>
+				</textzone>
+			</group>
+			</group>
 		</group>
 		</group>
 

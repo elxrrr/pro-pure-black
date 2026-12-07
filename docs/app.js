@@ -1,17 +1,16 @@
 import { generateSkinXml, createSkinZip, normaliseThemes, SKIN_README } from './generator.js?v=a60422764163';
-import { applyToolbar, DEFAULT_TOOLBAR_ORDER } from './toolbar.js?v=97554d99c62c';
-import { STATUS_KEYS } from './status.js?v=833b8390b0e2';
+import { applyToolbar, DEFAULT_TOOLBAR_ORDER } from './toolbar.js?v=dd8e5494baf3';
 import { applyWebsiteTheme } from './appearance.js?v=40220b205df5';
 import { CUSTOM_START_COLORS, randomPalette } from './custom-palettes.js?v=a5a044743142';
 import { prepareLogo } from './logo-image.js?v=4100aa6dc22c';
-import { addLogoToSkin } from './logo-skin.js?v=98eb04da12df';
+import { addLogoToSkin } from './logo-skin.js?v=5c507dbaed4b';
 import { logoColour } from './logo-colour.js?v=d8c56f529a68';
-import { renderPalettePreview, renderToolbarPreview, setupPreviewMotion } from './previews.js?v=e6b76092dc09';
+import { renderPalettePreview, renderToolbarPreview, setupPreviewMotion } from './previews.js?v=ee922d3c89a1';
 
 const $ = selector => document.querySelector(selector);
 const letters = ['A', 'B', 'C', 'D'];
 const toolbarKeys = ['sandbox', 'shoutout', 'scheduler', 'account'];
-const toolbarToggleKeys = [...toolbarKeys, ...STATUS_KEYS];
+const toolbarToggleKeys = [...toolbarKeys];
 const toolbarLabels = { account: 'Account', shoutout: 'Shoutout', scheduler: 'Event Scheduler', sandbox: 'Sandbox', layout: 'Layout', settings: 'Settings' };
 const paletteGroups = [{ id: 'aesthetic', name: 'Aesthetic' }, { id: 'pastel', name: 'Pastel' }, { id: 'bold', name: 'Bold' }];
 const originalDefault = { id: 0, name: 'Default', slug: 'default', colors: ['#156C89', '#AC2F37', '#0D7264', '#A54D30'] };

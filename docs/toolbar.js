@@ -5,7 +5,7 @@
  * unconditionally when included, so its configurator toggle is predictable.
  */
 
-import { normaliseStatusOptions, statusLayout, statusLogoOffset, configureStatusGroup } from './status.js?v=833b8390b0e2';
+import { normaliseStatusOptions, statusLayout, statusLogoOffset } from './status.js?v=8b9ee53f679c';
 
 const FEATURES = ['account', 'shoutout', 'scheduler', 'sandbox'];
 export const DEFAULT_TOOLBAR_ORDER = Object.freeze([...FEATURES, 'layout', 'settings']);
@@ -218,9 +218,6 @@ export function applyToolbar(xml, options = {}, order = DEFAULT_TOOLBAR_ORDER) {
   for (const platform of ['mac', 'pc']) {
     const outer = groupBounds(xml, `pureblack_toolbar_${platform}`);
     let body = xml.slice(outer.bodyStart, outer.close);
-    const originalStatus = groupBounds(body, 'topbar_status');
-    body = body.slice(0, originalStatus.start) +
-      configureStatusGroup(body.slice(originalStatus.start, originalStatus.end), options) + body.slice(originalStatus.end);
     const layout = groupBounds(body, 'layout_options');
     const nativeLayout = body.slice(layout.start, layout.end);
     const settings = [...body.matchAll(/<button action="settings">[\s\S]*?<\/button>/g)];

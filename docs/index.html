@@ -7,9 +7,9 @@
   <meta name="description" content="Configure Pro Pure Black for VirtualDJ: toolbar controls, colour presets and custom deck colours.">
   <title>Pro Pure Black · Skin builder</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23CC98E5' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23CC98E5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=60f4d789df7b">
+  <link rel="stylesheet" href="styles.css?v=f52f428081b9">
   <link rel="stylesheet" href="previews.css?v=f93d3a38f013">
-  <script type="module" src="app.js?v=bc7ba3c0c8bb"></script>
+  <script type="module" src="app.js?v=5da02ef58d28"></script>
 </head>
 <body>
   <main aria-label="Pro Pure Black skin builder">
@@ -52,20 +52,14 @@
       </section>
 
       <section class="panel toolbar-panel" aria-labelledby="toolbar-title">
-        <div class="panel-heading"><h2 id="toolbar-title">Toolbar</h2><span id="toolbar-count" class="count-badge">4 included</span></div>
-        <div id="toolbar-status" class="toolbar-status" role="group" aria-label="Status indicators">
-          <label class="toggle-row"><span>Master</span><input type="checkbox" id="toolbar-master" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggle-row"><span>CPU</span><input type="checkbox" id="toolbar-cpu" role="switch"><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggle-row"><span>Battery</span><input type="checkbox" id="toolbar-battery" role="switch"><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggle-row"><span>Clock</span><input type="checkbox" id="toolbar-clock" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
-        </div>
+        <div class="panel-heading"><h2 id="toolbar-title">Toolbar</h2><span id="toolbar-count" class="count-badge">2 included</span></div>
         <ol id="toolbar-order" class="toolbar-order" aria-label="Toolbar button order"></ol>
         <p id="toolbar-order-status" class="sr-only" role="status" aria-live="polite"></p>
       </section>
     </div>
 
     <div class="download-panel">
-      <strong id="download-summary">1 palette · 4 controls</strong>
+      <strong id="download-summary">1 palette · 2 controls</strong>
       <button id="download" class="download-button" type="button" aria-label="Download skin" title="Download skin" aria-busy="false" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg></button>
     </div>
     <div class="status-row" hidden><p id="status" role="status" aria-live="polite" hidden></p><button id="retry" type="button" class="text-button" hidden>Try again</button></div>

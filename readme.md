@@ -6,7 +6,7 @@ A pure-black version of VirtualDJ’s **Pro** layout, made to blend into a black
 
 Choose your toolbar, logo and palettes in one live preview.
 
-- **Toolbar:** toggle Sandbox, Shoutout, Event Scheduler, Account, Master, CPU, battery and clock. Reorder the toolbar buttons.
+- **Toolbar:** toggle Sandbox, Shoutout, Event Scheduler and Account, and reorder the toolbar buttons. **Status Bar** (`Master`, `CPU`, `Battery`, `Clock`) and **Browser** (`Info Panel`, `Collapse Buttons`) options are toggled in VirtualDJ’s **PRO** layout menu.
 - **Colours:** mix existing presets or add your own colours for decks A–D. Default is always included with its original colours.
 - **Logo:** add a transparent PNG and choose whether it follows the palette colour.
 
